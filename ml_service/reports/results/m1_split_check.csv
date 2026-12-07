@@ -1,0 +1,13 @@
+label,split,rows,groups,sources
+normal,train,73168,11687,httpparams+sr_bh_2020
+normal,val,15496,2505,httpparams+sr_bh_2020
+normal,test,14715,2505,httpparams+sr_bh_2020
+sqli,train,172690,37187,httpparams+sr_bh_2020
+sqli,val,37124,7968,httpparams+sr_bh_2020
+sqli,test,36638,7968,httpparams+sr_bh_2020
+xss,train,372,328,httpparams
+xss,val,77,70,httpparams
+xss,test,83,70,httpparams
+brute_force,train,0,0,
+brute_force,val,0,0,
+brute_force,test,0,0,

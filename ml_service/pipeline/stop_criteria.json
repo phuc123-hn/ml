@@ -1,0 +1,22 @@
+{
+  "version": "stop-0.1",
+  "status": "PROPOSAL. Not tuned. Changing any value after seeing a run counts as a new run and must be recorded.",
+  "applies_to": "iterative models only (logistic regression, boosting). Random forest uses a fixed tree count.",
+  "monitor": "val_loss",
+  "check_every_iters": 10,
+  "patience_checks": 15,
+  "min_delta": 0.0005,
+  "restore_best_weights": true,
+  "overfit_gap": {"gap_limit": 0.15, "consecutive_checks": 5, "requires_no_val_improvement": true},
+  "diverged": {"nan_or_inf": true, "val_loss_rising_checks": 20},
+  "max_iter": 5000,
+  "stop_reasons": ["val_plateau", "overfit_gap", "diverged", "max_iter"],
+  "acceptance_gate": {
+    "evaluated_on": "validation (never test)",
+    "baseline": "logistic regression on the same split",
+    "must_beat_baseline_macro_f1_by": 0.0,
+    "max_fpr_normal": null,
+    "if_a_threshold_is_null": "FAIL: threshold not set by the team"
+  },
+  "suspicious_perfect_score": "val_loss near 0 or macro-F1 near 1.0 does not pass; run the leakage checklist (SKILL.md section 3)"
+}

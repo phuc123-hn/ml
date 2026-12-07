@@ -1,0 +1,6 @@
+label,source,rows,fine_groups,mid_groups,coarse_groups
+normal,httpparams,19304,13614,193,193
+normal,sr_bh_2020,525195,78491,17926,17083
+sqli,httpparams,10852,8744,7883,7883
+sqli,sr_bh_2020,248093,148320,46007,45819
+xss,httpparams,532,495,468,468

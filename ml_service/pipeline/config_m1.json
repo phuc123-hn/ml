@@ -1,0 +1,119 @@
+{
+  "config_version": "m1-0.2",
+  "status_note": "PROPOSAL. Mapping rules and thresholds below are assumptions to be reviewed at the M1 gate.",
+  "paths": {
+    "raw_root": ".data/clean",
+    "interim": "ml_service/data/interim",
+    "processed": "ml_service/data/processed",
+    "reports": "ml_service/reports",
+    "results": "ml_service/reports/results"
+  },
+  "labels": {
+    "all": [
+      "normal",
+      "sqli",
+      "xss",
+      "brute_force"
+    ],
+    "required_now": [
+      "normal",
+      "sqli",
+      "xss"
+    ],
+    "pending_lab_data": [
+      "brute_force"
+    ]
+  },
+  "ingest": {
+    "max_input_chars": 2048
+  },
+  "sources": {
+    "sr_bh_2020": {
+      "role": "train_pool",
+      "format": "sr_bh_capec_csv",
+      "path": "sr_bh_2020/data_capec_multilabel.csv",
+      "license_status": "CC0-1.0 per university portal; CONFIRM on Harvard Dataverse (doi 10.7910/DVN/OGOIXX)",
+      "label_source": "modsecurity_crs_labels_reviewed_by_authors",
+      "expected_rows": 907814,
+      "expected_sha256": "9C73C90CE6564AE48B14F7179CD864D037A6A130EF69C68C1626EC5D7CE4A910",
+      "request_column": "request_http_request",
+      "method_column": "request_http_method",
+      "status_column": "response_http_status_code",
+      "normal_column": "000 - Normal",
+      "sqli_column": "66 - SQL Injection",
+      "attack_columns": [
+        "272 - Protocol Manipulation",
+        "242 - Code Injection",
+        "88 - OS Command Injection",
+        "126 - Path Traversal",
+        "66 - SQL Injection",
+        "16 - Dictionary-based Password Attack",
+        "310 - Scanning for Vulnerable Software",
+        "153 - Input Data Manipulation",
+        "248 - Command Injection",
+        "274 - HTTP Verb Tampering",
+        "194 - Fake the Source of Data",
+        "34 - HTTP Response Splitting",
+        "33 - HTTP Request Smuggling"
+      ],
+      "input_kind": "path_query",
+      "dropped_columns_note": "cookie, body, IPs, ports, user agent, referer, host, origin are never copied",
+      "expected_rows_alt": [
+        907815
+      ],
+      "expected_rows_note": "SHA-256-verified file parses to 907,815 rows; the source description says 907,814 (1 row, unexplained)"
+    },
+    "httpparams": {
+      "role": "train_pool",
+      "format": "httpparams_csv",
+      "path": "httpparams/payload_full.csv",
+      "license_status": "MIT per GitHub page (LICENSE file not in the download: add it); 'norm' part derives from CSIC 2010 (license not stated)",
+      "label_source": "tool_generated_attacks_csic_benign",
+      "expected_rows": 31067,
+      "expected_sha256": "A4E62BA13435AD3DD583C5790DB2175629020FC41C56E1B26BAA02A9AE45F03D",
+      "payload_column": "payload",
+      "attack_type_column": "attack_type",
+      "label_column": "label",
+      "label_map": {
+        "norm": "normal",
+        "sqli": "sqli",
+        "xss": "xss"
+      },
+      "exclude_types": [
+        "cmdi",
+        "path-traversal"
+      ],
+      "input_kind": "payload_value"
+    },
+    "csic_2010": {
+      "role": "external_check",
+      "license_status": "not stated",
+      "note": "Not ingested in M1. anomalous = attacks mixed with typo requests; no sub-labels."
+    },
+    "ecml_pkdd_2007": {
+      "role": "external_check",
+      "license_status": "not stated",
+      "note": "Not ingested in M1. Names and values were replaced by random strings (mirror README)."
+    },
+    "seclists": {
+      "role": "excluded",
+      "license_status": "MIT",
+      "note": "Credential wordlists never enter ML data (AGENTS rule 4)."
+    }
+  },
+  "split": {
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "salt": "m1-2026-12-07",
+    "max_rows_per_group": 300,
+    "note": "Deterministic hash-based assignment of GROUPS. No RNG, so no seed; the salt is recorded. group_level: 'fine', 'mid' (coarse + first path segment) or 'coarse' (attack-structure template).",
+    "group_level": "coarse"
+  },
+  "audit": {
+    "min_groups_per_label": 15,
+    "min_groups_hard_floor": 3
+  }
+}

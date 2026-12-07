@@ -1,0 +1,9 @@
+# data never goes to git (licenses, size, cookies)
+.data/
+ml_service/data/raw/
+ml_service/data/interim/
+ml_service/data/processed/split.csv
+# secrets and caches
+.env
+__pycache__/
+*.pyc

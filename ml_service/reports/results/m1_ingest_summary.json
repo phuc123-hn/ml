@@ -1,0 +1,77 @@
+{
+  "config_version": "m1-0.2",
+  "config_sha256": "e674d691a4d7221dfa5c734152b3e6af018a63b5b6ed62aa4dc5f356593f0f39",
+  "sources": {
+    "sr_bh_2020": {
+      "file": "sr_bh_2020/data_capec_multilabel.csv",
+      "sha256": "9c73c90ce6564ae48b14f7179cd864d037a6a130ef69c68c1626ec5d7ce4a910",
+      "license_status": "CC0-1.0 per university portal; CONFIRM on Harvard Dataverse (doi 10.7910/DVN/OGOIXX)",
+      "rows_read": 907815,
+      "expected_rows": 907814,
+      "rows_match_expected": true,
+      "rows_note": "SHA-256-verified file parses to 907,815 rows; the source description says 907,814 (1 row, unexplained)",
+      "excluded_detail": {
+        "194": 55983,
+        "34": 19134,
+        "126": 17595,
+        "242": 13793,
+        "272": 7019,
+        "274": 4055,
+        "88": 3074,
+        "88;126": 2464,
+        "310": 2413,
+        "153": 1387,
+        "272;274": 1370,
+        "16": 836,
+        "242;88": 760,
+        "34;33": 534,
+        "242;88;33": 510,
+        "272;126": 267,
+        "272;310": 253,
+        "16;194": 162,
+        "126;153": 108,
+        "88;16": 94,
+        "16;153": 86,
+        "88;126;16": 78,
+        "16;34": 50,
+        "126;16": 34,
+        "272;88": 32
+      },
+      "kept": 773288,
+      "excluded": {
+        "other_attack_class": 132309,
+        "multi_label_with_sqli": 2218
+      },
+      "labels_kept": {
+        "normal": 525195,
+        "sqli": 248093
+      }
+    },
+    "httpparams": {
+      "file": "httpparams/payload_full.csv",
+      "sha256": "a4e62ba13435ad3dd583c5790db2175629020fc41c56e1b26baa02a9ae45f03d",
+      "license_status": "MIT per GitHub page (LICENSE file not in the download: add it); 'norm' part derives from CSIC 2010 (license not stated)",
+      "rows_read": 31067,
+      "expected_rows": 31067,
+      "rows_match_expected": true,
+      "rows_note": "",
+      "excluded_detail": {},
+      "kept": 30688,
+      "excluded": {
+        "out_of_scope_class": 379
+      },
+      "labels_kept": {
+        "normal": 19304,
+        "sqli": 10852,
+        "xss": 532
+      }
+    }
+  },
+  "skipped": {
+    "csic_2010": "external_check",
+    "ecml_pkdd_2007": "external_check",
+    "seclists": "excluded"
+  },
+  "records_sha256": "8fee31901364ef904d1083266fa8c32ff7b8e15a62907636d7383096616edf59",
+  "unknown_label_values": {}
+}

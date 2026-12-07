@@ -1,0 +1,47 @@
+{
+  "config_version": "m1-0.2",
+  "config_sha256": "e674d691a4d7221dfa5c734152b3e6af018a63b5b6ed62aa4dc5f356593f0f39",
+  "split_method": "hash-ordered coarse groups per label, quota by ratio; deterministic, no RNG, no seed",
+  "group_level": "coarse",
+  "salt": "m1-2026-12-07",
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "max_rows_per_group": 300,
+  "records_sha256": "8fee31901364ef904d1083266fa8c32ff7b8e15a62907636d7383096616edf59",
+  "split_sha256": "97b039cf13dfbd621e0f649b4a9a57d81c37e84cdec118c6aa6013efc878423e",
+  "rows_in_records": 803976,
+  "rows_in_split": 350363,
+  "rows_excluded_label_conflict": 103502,
+  "rows_dropped_by_group_cap": 350111,
+  "conflict_skeletons": 579,
+  "checks": [
+    {
+      "check": "no group appears in more than one split",
+      "status": "PASS",
+      "detail": "0 crossing groups"
+    },
+    {
+      "check": "label 'normal' present in every split",
+      "status": "PASS",
+      "detail": "train=11687 groups, val=2505 groups, test=2505 groups"
+    },
+    {
+      "check": "label 'sqli' present in every split",
+      "status": "PASS",
+      "detail": "train=37187 groups, val=7968 groups, test=7968 groups"
+    },
+    {
+      "check": "label 'xss' present in every split",
+      "status": "PASS",
+      "detail": "train=328 groups, val=70 groups, test=70 groups"
+    },
+    {
+      "check": "label 'brute_force' present",
+      "status": "PENDING",
+      "detail": "no data"
+    }
+  ]
+}
