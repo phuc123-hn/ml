@@ -1,0 +1,669 @@
+{
+  "config_version": "model-dev-0.2",
+  "config": {
+    "config_version": "model-dev-0.2",
+    "status_note": "DEV ONLY. Reads train and val. The test split is locked until M5. Changing a value after seeing a run counts as a new run.",
+    "seed": 20261207,
+    "paths": {
+      "records": "ml_service/data/interim/records.jsonl",
+      "split": "ml_service/data/processed/split.csv",
+      "manifest": "ml_service/data/processed/split_manifest.json",
+      "out_dir": "ml_service/reports/results",
+      "report": "ml_service/reports/model_dev_report.md"
+    },
+    "train_cap_per_label_source": 20000,
+    "probe_cap_per_source": 15000,
+    "ngram": [
+      2,
+      5
+    ],
+    "n_features": 262144,
+    "C": 1.0,
+    "max_iter": 300,
+    "hgb_max_iter": 100,
+    "bootstrap_B": 300,
+    "permutation_alarm_macro_f1": 0.6,
+    "drop_suspect_normal_in_train": true,
+    "suspect_note": "HEURISTIC regexes from earlier diagnostics (SR-BH 'normal' rows that look like attacks). Not ground truth; do not publish as labels.",
+    "suspect_patterns": [
+      "\\bunion\\b.{0,40}\\bselect\\b",
+      "information_schema",
+      "\\bsleep\\s*\\(",
+      "\\bwaitfor\\s+delay\\b",
+      "'\\s*or\\s*'",
+      "\\b1\\s*=\\s*1\\b",
+      "\\border\\s+by\\s+\\d",
+      "<script",
+      "\\bon(error|load)\\s*=",
+      "javascript:",
+      "\\balert\\s*\\(",
+      "/etc/passwd",
+      "\\bcat\\s+/",
+      "\\.\\./"
+    ],
+    "uncertain_max_prob": 0.9,
+    "len_bins": [
+      0,
+      10,
+      30,
+      60,
+      120,
+      1000000
+    ],
+    "min_rows_slice": 30
+  },
+  "inputs": {
+    "records_sha256": "8fee31901364ef904d1083266fa8c32ff7b8e15a62907636d7383096616edf59",
+    "split_sha256": "97b039cf13dfbd621e0f649b4a9a57d81c37e84cdec118c6aa6013efc878423e"
+  },
+  "manifest_config": "m1-0.2",
+  "train_rows_used": {
+    "normal|httpparams": 2217,
+    "normal|sr_bh_2020": 14225,
+    "sqli|httpparams": 7646,
+    "sqli|sr_bh_2020": 20000,
+    "xss|httpparams": 372
+  },
+  "val_rows": 52697,
+  "suspect_share_train_normal": 0.0,
+  "suspect_share_val_normal": 0.2701,
+  "drop_suspect_normal_in_train": true,
+  "n_style_uncertain_val_rows": 833,
+  "extra_slices": [
+    "len[10,30)|httpparams",
+    "len[10,30)|sr_bh_2020",
+    "len[120,1000000)|sr_bh_2020",
+    "len[30,60)|httpparams",
+    "len[30,60)|sr_bh_2020",
+    "len[60,120)|sr_bh_2020",
+    "normal_clean",
+    "normal_suspect(flag_rate)",
+    "style_uncertain",
+    "val_without_suspect_normal"
+  ],
+  "permutation_macro_f1": 0.3027,
+  "permutation_alarm": false,
+  "fits": {
+    "B0_majority": {
+      "n_iter": 0
+    },
+    "B2_style_hgb": {
+      "n_iter": 100
+    },
+    "B3_char_ngram_lr": {
+      "n_iter": 22
+    }
+  },
+  "confusions": {
+    "B0_majority|val_all": [
+      [
+        0,
+        15496,
+        0
+      ],
+      [
+        0,
+        37124,
+        0
+      ],
+      [
+        0,
+        77,
+        0
+      ]
+    ],
+    "B0_majority|source:httpparams": [
+      [
+        0,
+        786,
+        0
+      ],
+      [
+        0,
+        1651,
+        0
+      ],
+      [
+        0,
+        77,
+        0
+      ]
+    ],
+    "B0_majority|source:sr_bh_2020": [
+      [
+        0,
+        14710,
+        0
+      ],
+      [
+        0,
+        35473,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|val_all": [
+      [
+        12399,
+        3097,
+        0
+      ],
+      [
+        48,
+        37076,
+        0
+      ],
+      [
+        0,
+        1,
+        76
+      ]
+    ],
+    "B2_style_hgb|source:httpparams": [
+      [
+        785,
+        1,
+        0
+      ],
+      [
+        0,
+        1651,
+        0
+      ],
+      [
+        0,
+        1,
+        76
+      ]
+    ],
+    "B2_style_hgb|source:sr_bh_2020": [
+      [
+        11614,
+        3096,
+        0
+      ],
+      [
+        48,
+        35425,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|val_all": [
+      [
+        14265,
+        1035,
+        196
+      ],
+      [
+        1254,
+        35870,
+        0
+      ],
+      [
+        0,
+        0,
+        77
+      ]
+    ],
+    "B3_char_ngram_lr|source:httpparams": [
+      [
+        786,
+        0,
+        0
+      ],
+      [
+        1,
+        1650,
+        0
+      ],
+      [
+        0,
+        0,
+        77
+      ]
+    ],
+    "B3_char_ngram_lr|source:sr_bh_2020": [
+      [
+        13479,
+        1035,
+        196
+      ],
+      [
+        1253,
+        34220,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|val_without_suspect_normal": [
+      [
+        11269,
+        42,
+        0
+      ],
+      [
+        48,
+        37076,
+        0
+      ],
+      [
+        0,
+        1,
+        76
+      ]
+    ],
+    "B3_char_ngram_lr|val_without_suspect_normal": [
+      [
+        11290,
+        21,
+        0
+      ],
+      [
+        1254,
+        35870,
+        0
+      ],
+      [
+        0,
+        0,
+        77
+      ]
+    ],
+    "B2_style_hgb|normal_clean": [
+      [
+        11269,
+        42,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|normal_clean": [
+      [
+        11290,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|normal_suspect(flag_rate)": [
+      [
+        1130,
+        3055,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|normal_suspect(flag_rate)": [
+      [
+        2975,
+        1014,
+        196
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|style_uncertain": [
+      [
+        244,
+        484,
+        0
+      ],
+      [
+        23,
+        82,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|style_uncertain": [
+      [
+        670,
+        56,
+        2
+      ],
+      [
+        16,
+        89,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|len[10,30)|httpparams": [
+      [
+        358,
+        1,
+        0
+      ],
+      [
+        0,
+        166,
+        0
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ],
+    "B3_char_ngram_lr|len[10,30)|httpparams": [
+      [
+        359,
+        0,
+        0
+      ],
+      [
+        0,
+        166,
+        0
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ],
+    "B2_style_hgb|len[30,60)|httpparams": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        451,
+        0
+      ],
+      [
+        0,
+        0,
+        40
+      ]
+    ],
+    "B3_char_ngram_lr|len[30,60)|httpparams": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        451,
+        0
+      ],
+      [
+        0,
+        0,
+        40
+      ]
+    ],
+    "B2_style_hgb|len[10,30)|sr_bh_2020": [
+      [
+        523,
+        0,
+        0
+      ],
+      [
+        5,
+        970,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|len[10,30)|sr_bh_2020": [
+      [
+        523,
+        0,
+        0
+      ],
+      [
+        118,
+        857,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|len[30,60)|sr_bh_2020": [
+      [
+        3149,
+        9,
+        0
+      ],
+      [
+        8,
+        6990,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|len[30,60)|sr_bh_2020": [
+      [
+        3151,
+        7,
+        0
+      ],
+      [
+        315,
+        6683,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|len[60,120)|sr_bh_2020": [
+      [
+        6383,
+        32,
+        0
+      ],
+      [
+        28,
+        19460,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|len[60,120)|sr_bh_2020": [
+      [
+        6401,
+        14,
+        0
+      ],
+      [
+        772,
+        18716,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|len[120,1000000)|sr_bh_2020": [
+      [
+        414,
+        0,
+        0
+      ],
+      [
+        7,
+        7961,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|len[120,1000000)|sr_bh_2020": [
+      [
+        414,
+        0,
+        0
+      ],
+      [
+        48,
+        7920,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|cross:httpparams->sr_bh_2020": [
+      [
+        7050,
+        7660,
+        0
+      ],
+      [
+        3953,
+        31520,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B2_style_hgb|cross:sr_bh_2020->httpparams": [
+      [
+        651,
+        135,
+        0
+      ],
+      [
+        5,
+        1646,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|cross:httpparams->sr_bh_2020": [
+      [
+        14697,
+        13,
+        0
+      ],
+      [
+        20403,
+        15070,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "B3_char_ngram_lr|cross:sr_bh_2020->httpparams": [
+      [
+        785,
+        1,
+        0
+      ],
+      [
+        65,
+        1586,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "seconds": 183.4,
+  "versions": {
+    "python": "3.12.8",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5"
+  },
+  "claimable_now": false,
+  "test_split_touched": false,
+  "gate": "NOT_EVALUATED: no candidate beyond the baseline yet; max_fpr_normal is not set in stop_criteria.json"
+}

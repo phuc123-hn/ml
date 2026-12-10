@@ -1,0 +1,52 @@
+{
+  "config_version": "model-dev-0.2",
+  "status_note": "DEV ONLY. Reads train and val. The test split is locked until M5. Changing a value after seeing a run counts as a new run.",
+  "seed": 20261207,
+  "paths": {
+    "records": "ml_service/data/interim/records.jsonl",
+    "split": "ml_service/data/processed/split.csv",
+    "manifest": "ml_service/data/processed/split_manifest.json",
+    "out_dir": "ml_service/reports/results",
+    "report": "ml_service/reports/model_dev_report.md"
+  },
+  "train_cap_per_label_source": 20000,
+  "probe_cap_per_source": 15000,
+  "ngram": [
+    2,
+    5
+  ],
+  "n_features": 262144,
+  "C": 1.0,
+  "max_iter": 300,
+  "hgb_max_iter": 100,
+  "bootstrap_B": 300,
+  "permutation_alarm_macro_f1": 0.6,
+  "drop_suspect_normal_in_train": false,
+  "suspect_note": "HEURISTIC regexes from earlier diagnostics (SR-BH 'normal' rows that look like attacks). Not ground truth; do not publish as labels.",
+  "suspect_patterns": [
+    "\\bunion\\b.{0,40}\\bselect\\b",
+    "information_schema",
+    "\\bsleep\\s*\\(",
+    "\\bwaitfor\\s+delay\\b",
+    "'\\s*or\\s*'",
+    "\\b1\\s*=\\s*1\\b",
+    "\\border\\s+by\\s+\\d",
+    "<script",
+    "\\bon(error|load)\\s*=",
+    "javascript:",
+    "\\balert\\s*\\(",
+    "/etc/passwd",
+    "\\bcat\\s+/",
+    "\\.\\./"
+  ],
+  "uncertain_max_prob": 0.9,
+  "len_bins": [
+    0,
+    10,
+    30,
+    60,
+    120,
+    1000000
+  ],
+  "min_rows_slice": 30
+}

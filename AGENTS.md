@@ -83,6 +83,7 @@ Fill in when they exist (update on every change):
 ```
 Run bot:           n/a here (chatbot track lives in the `agent` repo, see REPOS.md)
 Run tests:         python ml_service/tests/test_pipeline_m1.py
+Run test UI:       python ml_service/web/server.py   (tests: python ml_service/tests/test_web.py)
 Run evaluation:    (not yet; M5)
 Scan before push:  python ml_service/pipeline/repo_check.py
 Train ML model:    (not yet; M3/M4)

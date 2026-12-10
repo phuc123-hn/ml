@@ -1,0 +1,6 @@
+<!-- Add inside <ossec_config> of the ossec.conf of the machine that RUNS THE WEB (Wazuh agent installed there).
+     Linux path shown; on Windows use the full path of webguard_events.jsonl. -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/webguard/events.jsonl</location>
+</localfile>

@@ -1,0 +1,5 @@
+label,source_a,source_b,features,n_rows,n_groups,auc
+normal,httpparams,sr_bh_2020,B2_style_hgb,17217,5579,1.0
+normal,httpparams,sr_bh_2020,B3_char_ngram_lr,17217,5579,0.9991
+sqli,httpparams,sr_bh_2020,B2_style_hgb,22646,15229,1.0
+sqli,httpparams,sr_bh_2020,B3_char_ngram_lr,22646,15229,1.0

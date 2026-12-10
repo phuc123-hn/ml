@@ -1,0 +1,88 @@
+{
+  "format": "b3-linear-v1",
+  "model_id": "b3-dev-cleantrain",
+  "status": "DEV ONLY. Advisory scores, never block. Not measured; test split untouched.",
+  "claimable": false,
+  "created": "2026-12-09",
+  "classes": [
+    "normal",
+    "sqli",
+    "xss"
+  ],
+  "n_features": 262144,
+  "ngram_range": [
+    2,
+    5
+  ],
+  "lowercase": true,
+  "sublinear_tf": true,
+  "smooth_idf": true,
+  "norm": "l2",
+  "bin_file": "b3_dev.bin",
+  "bin_sha256": "11441698623c7b63b869b7dacd628c3681b73413ea3153a61f08c85245a7fe3b",
+  "layout": {
+    "dtype": "float64-le",
+    "order": [
+      "idf[n_features]",
+      "coef[n_classes][n_features]",
+      "intercept[n_classes]"
+    ]
+  },
+  "trained_on": {
+    "split": "train",
+    "rows_used": {
+      "normal|httpparams": 2217,
+      "normal|sr_bh_2020": 20000,
+      "sqli|httpparams": 7646,
+      "sqli|sr_bh_2020": 20000,
+      "xss|httpparams": 372
+    },
+    "cap_per_label_source": 20000,
+    "seed": 20261207,
+    "drop_suspect_normal": true,
+    "logreg": {
+      "C": 1.0,
+      "max_iter": 300,
+      "n_iter": [
+        29
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "records": "8fee31901364ef904d1083266fa8c32ff7b8e15a62907636d7383096616edf59",
+    "split": "97b039cf13dfbd621e0f649b4a9a57d81c37e84cdec118c6aa6013efc878423e"
+  },
+  "manifest_config": "m1-0.2",
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4"
+  },
+  "val_dev_metrics": {
+    "split": "val",
+    "n_rows": 52697,
+    "note": "dev only; no confidence intervals; not a measurement",
+    "macro_f1_all": 0.7674,
+    "fpr_normal_all": 0.0884,
+    "fpr_normal_without_suspect": 0.004,
+    "suspect_normal_flag_rate": 0.3166,
+    "recall_sqli": 0.9757,
+    "recall_xss": 0.8571,
+    "n_normal": 15496,
+    "n_suspect_normal": 4185
+  },
+  "decision_threshold": null,
+  "limitations": [
+    "Labels are not hand-checked; SR-BH 'normal' contains attack requests (157 sampled rows hand-checked as attacks; LFI/RCE rows not reviewed).",
+    "Format alone separates the sources (source-probe AUC 1.0); the model may mostly learn format.",
+    "Trained on path+query strings (SR-BH) and bare parameter strings (HttpParams); it does not see POST bodies.",
+    "xss has one source and few groups. No decision threshold is set (max_fpr_normal is null in stop_criteria.json).",
+    "This is a rebuild of B3 (drop-then-cap sampling), not the exact model behind the earlier B3 numbers.",
+    "The weights contain no request text, but they are derived from public data that includes email- and IP-like strings."
+  ],
+  "parity_check": {
+    "rows": 1500,
+    "max_abs_prob_diff": 8.88e-16,
+    "tolerance": 1e-08
+  }
+}

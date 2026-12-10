@@ -7,3 +7,21 @@ ml_service/data/processed/split.csv
 .env
 __pycache__/
 *.pyc
+
+.venv-ml/
+
+# local only
+*.bak
+.pytest_cache/
+logs/
+review_sample.csv
+ml_service/data/processed/split_manifest.committed.json
+ml_service/data/processed/split_manifest.json.committed
+
+# local only
+*.bak
+.pytest_cache/
+logs/
+review_sample.csv
+ml_service/data/processed/split_manifest.committed.json
+ml_service/data/processed/split_manifest.json.committed

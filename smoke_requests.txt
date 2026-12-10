@@ -1,0 +1,19 @@
+﻿# Fake smoke-test requests. NOT real traffic, NOT a measurement.
+# Format:  EXPECT|request   (EXPECT: B = benign, A = attack-style, ? = unsure, shows only)
+# Lines starting with # are skipped. Keep your own extra lines OUTSIDE the repo.
+B|/
+B|/products?category=headphones&page=2
+B|/cart/add?sku=AUR-A1&qty=1
+B|/search?q=tai nghe khong day
+B|/orders/lookup?code=DH-100001
+B|/search?q=O'Brien
+B|/blog/post?id=42&ref=newsletter
+A|/products?id=1' OR '1'='1
+A|/products?id=1 UNION SELECT username,password FROM users--
+A|/item?id=1; WAITFOR DELAY '0:0:5'--
+A|/search?q=<script>alert(1)</script>
+A|/profile?name=<img src=x onerror=alert(1)>
+A|/download?file=../../../../etc/passwd
+?|id=1' OR '1'='1
+?|q=hello world
+?|/search?q=%27%20or%201%3D1--

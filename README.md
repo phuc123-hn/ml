@@ -15,6 +15,15 @@ ml_service/reports/    audit, per-module reports (counts only, no request conten
 See the `Reproduce M1` lines in `AGENTS.md` section 7, and `ml_service/pipeline/README.md`.
 Before every push: `python ml_service/pipeline/repo_check.py` (must show 0 FAIL).
 
+## Test interface (no model yet)
+```
+python ml_service/web/server.py            # http://127.0.0.1:8000  (status of M1 data, request inspector)
+python ml_service/tests/test_web.py        # tests
+```
+It reads the committed report files (counts only) and shows how the pipeline sees one request. `POST /api/predict` answers 501
+until a model exists (M3/M4). Optional `DEMO_ACCESS_CODE` protects `/api/*`; with `REQUIRE_ACCESS_CODE=1` the server refuses
+to start without a code of 16+ characters. Render settings: `render.yaml`. Request text is never logged.
+
 ## Status
 M1 data provenance and quality: REVIEW (`ml_service/reports/modules/M1_report.md`). M2 to M6: TODO. Details in `STATUS.md`.
 

@@ -32,6 +32,8 @@ Conditions carried over from `APPROVED ... WITH CONDITIONS` verdicts: (none yet;
 - Open decisions: group level (B19), conflict policy (B20), data plan for `brute_force` and `xss` (B21), PII masking (B22), library for Random Forest (B18), B13 reframed (alert baseline cannot be computed on request data).
 - Licenses to confirm on the source pages: SR-BH (Dataverse), HttpParams (LICENSE file).
 
+- Test interface added 08/12 (`ml_service/web/`, `render.yaml`): a deployment test aid, NOT a module deliverable. It shows M1 counts and a request inspector; no model, no predictions.
+
 ## 4. Next step
 After the M1 verdict: M2 (feature contract). It starts only after `APPROVED M1`.
 
@@ -40,3 +42,4 @@ After the M1 verdict: M2 (feature contract). It starts only after `APPROVED M1`.
 | Session | Date | What was done | Tests run (result) | Not done |
 |---|---|---|---|---|
 | ML-1 (M1) | 05/12 to 07/12/2026 | Read handoff and repo; research of public sources; inventory script; M1 pipeline v1 to v3 (ingest, audit, split, repo_check, stop criteria); real-data runs by the user; M1 report v1 | 13 fake-fixture tests pass in the sandbox [V]; the user ran 8 tests (v2) on the real machine [R]; v3 tests not yet run by the user | `brute_force` data, license checks, review of conflict table, M2 to M6 |
+| ML-1b | 08/12/2026 | Test interface for the ML track (stdlib server, tests, Render blueprint) | 11 web tests + 13 pipeline tests pass in the sandbox [V]; real server process exercised over HTTP in the sandbox [V]; not yet run on the user's machine or in a browser | Deployment on Render, M2 to M6 |

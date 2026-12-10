@@ -1,0 +1,41 @@
+<!-- webguard_rules.xml : copy to /var/ossec/etc/rules/ on the Wazuh MANAGER, then restart the manager.
+     Rule IDs 100900-100904 are in Wazuh's custom range; change them if they clash with yours.
+     ML is advisory: its rule stays at level 6 so it can never open an incident by itself. -->
+<group name="webguard,web,">
+
+  <rule id="100900" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="integration">^webguard$</field>
+    <description>WebGuard: flagged web request logged</description>
+  </rule>
+
+  <rule id="100901" level="8">
+    <if_sid>100900</if_sid>
+    <field name="wg_decision">^warn$</field>
+    <description>WebGuard: Guard rules WARN on a web request ($(wg_reason))</description>
+    <group>attack,</group>
+  </rule>
+
+  <rule id="100902" level="10">
+    <if_sid>100900</if_sid>
+    <field name="wg_decision">^block$</field>
+    <description>WebGuard: Guard rules BLOCKED a web request ($(wg_reason))</description>
+    <group>attack,</group>
+  </rule>
+
+  <rule id="100903" level="6">
+    <if_sid>100900</if_sid>
+    <field name="wg_decision">^allow$</field>
+    <field name="wg_ml_flag">^yes$</field>
+    <description>WebGuard: ML advisory says $(wg_ml_label), Guard allowed it (not confirmed)</description>
+  </rule>
+
+  <!-- Same source blocked 5 times in 2 minutes -->
+  <rule id="100904" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100902</if_matched_sid>
+    <same_field>srcip</same_field>
+    <description>WebGuard: repeated blocked web requests from the same source</description>
+    <group>attack,</group>
+  </rule>
+
+</group>

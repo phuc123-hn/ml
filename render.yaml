@@ -1,0 +1,17 @@
+# Render Blueprint for the ML test interface (free plan: sleeps after 15 minutes idle).
+# Standard library only: nothing to install. Shows M1 data status and a request inspector; NO model exists yet.
+services:
+  - type: web
+    name: ml-test-ui
+    runtime: python
+    plan: free
+    buildCommand: echo "no dependencies (standard library only)"
+    startCommand: python ml_service/web/server.py --host 0.0.0.0
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: REQUIRE_ACCESS_CODE
+        value: "1"            # the service refuses to start without a code of 16+ characters
+      - key: DEMO_ACCESS_CODE
+        sync: false           # type a long random code in the Render dashboard
